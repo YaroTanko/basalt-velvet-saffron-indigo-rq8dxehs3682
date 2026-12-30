@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru" data-mode="new">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Настройки моих Mac</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eaf2fa);--soft:light-dark(#4a5d75,#a9bbcf);--line:light-dark(#cddae6,#2a3d55);--code:light-dark(#f3f7fa,#101f33);--sky:light-dark(#4fb3e8,#1d5f86);--sky-ink:light-dark(#10223a,#fff);--act:light-dark(#10223a,#eaf2fa);--act-ink:light-dark(#fff,#10223a);--hot:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;overflow-x:clip}
+header,main{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+header{background:var(--sky);color:var(--sky-ink)}
+header>*,main>*{max-width:1000px;margin-inline:auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:600;margin-block:0 12px}
+h2{font-size:26px;line-height:1.2;font-weight:600;margin-block:0 6px}
+p{margin-block:0 12px}p>span,li{max-width:68ch;display:block}li{display:list-item;margin-bottom:8px}
+section{margin-bottom:56px}
+code,pre{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+code{overflow-wrap:anywhere}
+.step{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-block:12px}
+.step code{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-block:14px}
+button{min-height:44px;padding:0 18px;border:1px solid var(--act);border-radius:8px;background:transparent;color:var(--ink);font:600 15px/1.2 inherit;font-family:inherit;cursor:pointer}
+button.main{background:var(--act);color:var(--act-ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.soft{color:var(--soft)}
+ol,ul{padding-left:22px;margin-block:0 12px}
+.note{border-top:3px solid var(--hot);padding-top:14px}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:560px){.step{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+legend{padding:0;margin-bottom:8px;font-weight:600}
+fieldset label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid currentColor;border-radius:8px;cursor:pointer}
+fieldset label:has(:checked){background:var(--act);color:var(--act-ink)}
+input{width:18px;height:18px;margin:0;accent-color:var(--hot);flex:none}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 32px;margin:16px 0 12px;padding:0;border:0}
+.apps label{align-items:flex-start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
+.apps label:has(:checked){background:none;color:inherit}
+.apps input{margin-top:4px}.apps b{display:block;font-weight:600}
+[data-for]{display:none}
+html[data-mode=new] [data-for~=new],html[data-mode=change] [data-for~=change],html[data-mode=update] [data-for~=update],html[data-mode=off] [data-for~=off]{display:block}h2>[data-for]{max-width:none}
+</style>
+</head>
+<body>
+<header>
+<h1>Настройки моих Mac</h1>
+<p><span>Выберите, что поставить или обновить, и скопируйте одну команду в Terminal. Здесь только команды: сами настройки лежат в приватном репозитории и открываются после входа в GitHub CLI.</span></p>
+<fieldset><legend>Что сделать</legend>
+<label for="m-new"><input type="radio" name="mode" id="m-new" value="new" checked>Настроить новый Mac</label>
+<label for="m-change"><input type="radio" name="mode" id="m-change" value="change">Изменить выбор</label>
+<label for="m-update"><input type="radio" name="mode" id="m-update" value="update">Обновить</label>
+<label for="m-off"><input type="radio" name="mode" id="m-off" value="off">Выключить</label></fieldset>
+</header>
+<main>
+<section data-for="new">
+<h2>1. Войдите в GitHub</h2>
+<p><span>Нужен <a href="https://brew.sh">Homebrew</a>. Команда поставит GitHub CLI и попросит войти в браузере. Если вы уже вошли, она ничего не изменит.</span></p>
+<div class="step"><code id="c-login">command -v gh &gt;/dev/null || brew install gh; gh auth status || gh auth login</code><button class="main" data-from="c-login">Скопировать команду</button></div>
+</section>
+<section data-for="new change update">
+<h2><span data-for="new">2. Выберите программы</span><span data-for="change update">1. Выберите программы</span></h2>
+<p data-for="change"><span>Отметьте всё, что должно быть на этом Mac. Новое установится. Снятое перестанет синхронизироваться, но программа и её файлы останутся.</span></p>
+<p data-for="update"><span>Отметьте программы, которые хотите обновить.</span></p>
+<fieldset class="apps" aria-label="Программы">
+<label for="a-agterm"><input type="checkbox" id="a-agterm" value="agterm" checked><span><b>agterm</b><span class="soft">Терминал с сессиями агентов, его клавиши и скрипты. Вместе с ним lazygit, yazi и revdiff.</span></span></label>
+<label for="a-ting"><input type="checkbox" id="a-ting" value="ting" checked><span><b>Ting</b><span class="soft">Панель быстрых команд и мини-приложения.</span></span></label>
+<label for="a-folio"><input type="checkbox" id="a-folio" value="folio" checked><span><b>folio</b><span class="soft">Обсуждение текста с агентом прямо в документе.</span></span></label>
+<label for="a-splash"><input type="checkbox" id="a-splash" value="splash" checked><span><b>Splash Finish</b><span class="soft">Уведомления, когда агент закончил или ждёт ответа.</span></span></label>
+<label for="a-claude"><input type="checkbox" id="a-claude" value="claude" checked><span><b>Claude Code</b><span class="soft">Правила, навыки и хуки. Хуки ставятся, только если выбраны agterm и Splash Finish.</span></span></label>
+<label for="a-pi"><input type="checkbox" id="a-pi" value="pi" checked><span><b>pi</b><span class="soft">Правила, навыки и расширения.</span></span></label>
+<label for="a-raycast"><input type="checkbox" id="a-raycast" value="raycast" checked><span><b>Raycast</b><span class="soft">Команда «Sync settings» для синхронизации.</span></span></label>
+<label for="a-work"><input type="checkbox" id="a-work" value="work"><span><b>Рабочая часть</b><span class="soft">Команды для работы. На личном Mac не нужна.</span></span></label>
+</fieldset>
+<p class="soft" id="none" role="status"></p>
+</section>
+<section data-for="new">
+<h2>3. Поставьте выбранное</h2>
+<p><span>Команда проверит, какие программы уже стоят, и поставит только недостающие. Если какая-то не установится, её настройки подождут: они приедут при первой синхронизации после установки.</span></p>
+<p><span>Прежние настройки сначала сохранятся в <code>~/.local/state/mac-agent-settings/backups</code>. Синхронизация включится сама.</span></p>
+<div class="step"><code id="c-new"></code><button class="main" data-from="c-new">Скопировать команду</button></div>
+<h2 style="margin-top:36px">4. Сделайте руками</h2>
+<ul>
+<li>Войдите в Claude Code и pi, если выбрали их.</li>
+<li>Откройте agterm, Ting и Splash Finish и дайте им разрешения macOS.</li>
+<li>В Raycast добавьте папку <code>~/.config/raycast-scripts</code>: Settings → Extensions → Script Commands → Add Directories.</li>
+</ul>
+</section>
+<section data-for="change">
+<h2>2. Примените выбор</h2>
+<div class="step"><code id="c-change"></code><button class="main" data-from="c-change">Скопировать команду</button></div>
+</section>
+<section data-for="update">
+<h2>2. Обновите настройки</h2>
+<p><span>Возьмёт изменения с другого Mac и отправит ваши. То же делает «Sync settings» в Raycast.</span></p>
+<div class="step"><code id="c-sync">~/.local/bin/mac-sync</code><button class="main" data-from="c-sync">Скопировать команду</button></div>
+<h2 style="margin-top:36px">3. Обновите программы</h2>
+<p><span>Обновятся программы, поставленные через Homebrew. Остальные команда пропустит.</span></p>
+<div class="step"><code id="c-brew"></code><button class="main" data-from="c-brew">Скопировать команду</button></div>
+<h2 style="margin-top:36px">Проверить, какие программы стоят</h2>
+<div class="step"><code id="c-check">~/.local/bin/mac-sync check</code><button class="main" data-from="c-check">Скопировать команду</button></div>
+<h2 style="margin-top:36px">Посмотреть отличия настроек</h2>
+<div class="step"><code id="c-status">~/.local/bin/mac-sync status</code><button class="main" data-from="c-status">Скопировать команду</button></div>
+</section>
+<section data-for="off">
+<h2>Выключить автоматическую синхронизацию</h2>
+<p><span>Настройки и программы останутся на месте. Запуск вместе с agterm и команда <code>mac-sync</code> продолжат работать.</span></p>
+<div class="step"><code id="c-off">~/.local/bin/mac-sync unschedule</code><button class="main" data-from="c-off">Скопировать команду</button></div>
+<h2 style="margin-top:36px">Включить снова</h2>
+<div class="step"><code id="c-on">~/.local/bin/mac-sync connect</code><button class="main" data-from="c-on">Скопировать команду</button></div>
+<h2 style="margin-top:36px">Закрыть этому Mac доступ</h2>
+<p><span>После выхода из GitHub CLI синхронизация не работает совсем.</span></p>
+<div class="step"><code id="c-logout">gh auth logout</code><button class="main" data-from="c-logout">Скопировать команду</button></div>
+</section>
+<section class="note">
+<h2>Как идёт синхронизация</h2>
+<table>
+<tr><th>Когда</th><td>В 10:00 и 19:00, при запуске agterm и вскоре после сна, если время было пропущено.</td></tr>
+<tr><th>Что побеждает</th><td>По каждому файлу более новая версия. Прежняя сохраняется.</td></tr>
+<tr><th>Доступ</th><td>Только после входа в GitHub CLI под аккаунтом владельца.</td></tr>
+</table>
+</section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id),boxes=[...document.querySelectorAll('.apps input')];
+const brew={agterm:'agterm lazygit yazi revdiff',ting:'ting',folio:'folio',splash:'splash-finish',claude:'claude-code',pi:'pi-coding-agent',raycast:'raycast'};
+const key='mac-settings-apps';
+try{const s=JSON.parse(localStorage.getItem(key));if(Array.isArray(s))for(const b of boxes)b.checked=s.includes(b.value)}catch{}
+const draw=()=>{
+ const on=boxes.filter(b=>b.checked).map(b=>b.value),list=on.join(',');
+ try{localStorage.setItem(key,JSON.stringify(on))}catch{}
+ $('none').textContent=on.length?'':'Выберите хотя бы одну программу.';
+ const up=on.map(a=>brew[a]).filter(Boolean).join(' ');
+ const set=(id,text)=>{$(id).textContent=text||'Нечего выполнять';document.querySelector(`[data-from=${id}]`).disabled=!text};
+ set('c-new',on.length&&`r=$(gh repo list --topic mac-agent-settings --json nameWithOwner --jq '.[0].nameWithOwner') && gh api "repos/$r/contents/setup.sh" -H "Accept: application/vnd.github.raw" > ~/setup-mac.sh && ONLY=${list} bash ~/setup-mac.sh`);
+ set('c-change',on.length&&`~/.local/bin/mac-sync choose ${list}`);
+ set('c-brew',up&&`brew update; for p in ${up}; do brew list $p >/dev/null 2>&1 && brew upgrade $p; done`);
+};
+for(const b of boxes)b.onchange=draw;
+for(const r of document.querySelectorAll('[name=mode]')){r.onchange=()=>document.documentElement.dataset.mode=r.value;if(r.checked)document.documentElement.dataset.mode=r.value}
+for(const b of document.querySelectorAll('[data-from]'))b.onclick=async()=>{
+ const text=$(b.dataset.from).textContent,old='Скопировать команду';let ok=true;
+ try{await navigator.clipboard.writeText(text)}catch{const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}
+ b.textContent=ok?'Скопировано':'Не вышло';setTimeout(()=>b.textContent=old,2000)};
+draw();
+}
+</script>
+</body>
+</html>
